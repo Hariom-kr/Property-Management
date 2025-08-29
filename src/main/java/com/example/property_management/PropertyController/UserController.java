@@ -1,0 +1,25 @@
+package com.example.property_management.PropertyController;
+
+import com.example.property_management.DTO.DTO;
+import com.example.property_management.DTO.UserDTO;
+import com.example.property_management.Service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/properties")
+public class UserController {
+    @Autowired
+    private UserService userService;
+    @PostMapping("/register")
+    public ResponseEntity<UserDTO> register(@RequestBody UserDTO userDTO) {
+        userDTO = userService.register(userDTO);
+        return new ResponseEntity<>(userDTO, HttpStatus.CREATED);
+    }
+
+}
